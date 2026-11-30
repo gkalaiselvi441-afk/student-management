@@ -1,0 +1,31 @@
+body {
+    font-family: Arial;
+    background-color: #eaf2ff;
+    text-align: center;
+}
+
+h1 {
+    background-color: #123c69;
+    color: white;
+    padding: 20px;
+}
+
+form {
+    background-color: white;
+    width: 350px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+input {
+    padding: 10px;
+    margin: 8px;
+}
+
+button {
+    background-color: #123c69;
+    color: white;
+    padding: 12px;
+    border: none;
+}
