@@ -1,7 +1,9 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -9,25 +11,51 @@
 
     <h2>Student Details</h2>
 
-    <form>
-        <label>Student Name:</label>
-        <input type="text" placeholder="Enter Name">
+    <form id="studentForm">
+
+        <input type="text" id="name"
+        placeholder="Student Name">
+
         <br><br>
 
-        <label>Register Number:</label>
-        <input type="text" placeholder="Enter Reg No">
+        <input type="text" id="regno"
+        placeholder="Register Number">
+
         <br><br>
 
-        <label>Department:</label>
-        <input type="text" placeholder="Enter Department">
+        <input type="text" id="dept"
+        placeholder="Department">
+
         <br><br>
 
-        <label>Marks:</label>
-        <input type="number" placeholder="Enter Marks">
+        <input type="number" id="marks"
+        placeholder="Marks">
+
         <br><br>
 
-        <button type="button">Save Details</button>
+        <button type="button" onclick="saveStudent()">
+        Save Details
+        </button>
+
     </form>
+
+    <h2>Student List</h2>
+
+    <table border="1" align="center">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Register No</th>
+                <th>Department</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList">
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
