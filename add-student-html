@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>ADD NEW STUDENT</h1>
+    <p>Student Registration Details</p>
+</header>
+
+<div class="container">
+    <h2>Student Information</h2>
+
+    <form id="studentForm">
+
+        <input type="text" id="name"
+        placeholder="Student Name" required>
+
+        <input type="text" id="regno"
+        placeholder="Register Number" required>
+
+        <input type="text" id="department"
+        placeholder="Department" required>
+
+        <input type="number" id="marks"
+        placeholder="Total Marks (Out of 500)"
+        min="0" max="500" required>
+
+        <input type="number" id="attendance"
+        placeholder="Attendance Percentage"
+        min="0" max="100" required>
+
+        <button type="submit">Save Student</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <a href="index.html">Back to Dashboard</a>
+</div>
+
+<script>
+document.getElementById("studentForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const student = {
+        name: document.getElementById("name").value,
+        regno: document.getElementById("regno").value,
+        department: document.getElementById("department").value,
+        marks: Number(document.getElementById("marks").value),
+        attendance: Number(document.getElementById("attendance").value)
+    };
+
+    let students = JSON.parse(
+        localStorage.getItem("students") || "[]"
+    );
+
+    if (students.some(s => s.regno === student.regno)) {
+        document.getElementById("message").innerText =
+            "Register Number Already Exists!";
+        return;
+    }
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    document.getElementById("message").innerText =
+        "Student Details Saved Successfully!";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
