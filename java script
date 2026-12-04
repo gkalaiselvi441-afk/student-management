@@ -1,0 +1,28 @@
+
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+function displayStudents() {
+    let list = document.getElementById("studentList");
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    students.sort((a, b) => b.marks - a.marks);
+
+    students.forEach((s, i) => {
+        let percentage = (s.marks / 500) * 100;
+
+        list.innerHTML += `
+        <tr>
+            <td>${s.name}</td>
+            <td>${s.regno}</td>
+            <td>${s.marks}</td>
+            <td>${percentage.toFixed(2)}%</td>
+            <td>${i + 1}</td>
+            <td>${s.attendance}%</td>
+            <td><a href="profile.html">View Profile</a></td>
+        </tr>`;
+    });
+}
+
+displayStudents();
