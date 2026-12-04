@@ -9,47 +9,65 @@
 
 <header>
     <h1>STUDENT MANAGEMENT SYSTEM</h1>
-    <p>Student Academic Performance Dashboard</p>
+    <p>Academic Performance Dashboard</p>
 </header>
 
 <div class="container">
 
-    <h2>Student Details</h2>
-
-    <form id="studentForm">
-
-        <input type="text" id="name" placeholder="Student Name" required>
-
-        <input type="text" id="regno" placeholder="Register Number" required>
-
-        <input type="number" id="marks" placeholder="Total Marks" min="0" max="500" required>
-
-        <input type="number" id="attendance" placeholder="Attendance %" min="0" max="100" required>
-
-        <button type="submit">Add Student</button>
-
-    </form>
-
     <h2>Student Records</h2>
+
+    <input type="text" id="search"
+    placeholder="Search Student Name or Register Number"
+    onkeyup="searchStudent()">
 
     <table>
         <thead>
             <tr>
                 <th>Name</th>
-                <th>Register No</th>
+                <th>Register Number</th>
                 <th>Marks</th>
                 <th>Percentage</th>
                 <th>Rank</th>
                 <th>Attendance</th>
+                <th>Profile</th>
             </tr>
         </thead>
 
-        <tbody id="studentList"></tbody>
+        <tbody id="studentList">
+            <tr>
+                <td>Kalaiselvi</td>
+                <td>26506164</td>
+                <td>438</td>
+                <td>87.6%</td>
+                <td>1</td>
+                <td>95%</td>
+                <td><a href="profile.html">View Profile</a></td>
+            </tr>
+            <tr>
+                <td>Kalpana</td>
+                <td>26506165</td>
+                <td>410</td>
+                <td>82%</td>
+                <td>2</td>
+                <td>92%</td>
+                <td><a href="profile.html">View Profile</a></td>
+            </tr>
+        </tbody>
     </table>
 
 </div>
 
-<script src="script.js"></script>
+<script>
+function searchStudent() {
+    let value = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#studentList tr");
+
+    rows.forEach(row => {
+        row.style.display =
+        row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+}
+</script>
 
 </body>
 </html>
