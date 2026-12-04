@@ -1,24 +1,56 @@
-function saveStudent() {
+
+let students = [];
+
+document.getElementById("studentForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
     let name = document.getElementById("name").value;
     let regno = document.getElementById("regno").value;
-    let dept = document.getElementById("dept").value;
-    let marks = document.getElementById("marks").value;
+    let marks = Number(document.getElementById("marks").value);
+    let attendance = Number(document.getElementById("attendance").value);
 
-    if (name === "" || regno === "" || dept === "" || marks === "") {
-        alert("Please fill all details");
+    if (students.some(student => student.regno === regno)) {
+        alert("Register Number Already Exists!");
         return;
     }
 
-    let table = document.getElementById("studentList");
+    let percentage = (marks / 500) * 100;
 
-    let row = table.insertRow();
+    students.push({
+        name,
+        regno,
+        marks,
+        percentage,
+        attendance
+    });
 
-    row.insertCell(0).innerHTML = name;
-    row.insertCell(1).innerHTML = regno;
-    row.insertCell(2).innerHTML = dept;
-    row.insertCell(3).innerHTML = marks;
+    students.sort((a, b) => b.marks - a.marks);
+
+    displayStudents();
 
     document.getElementById("studentForm").reset();
+});
 
-    alert("Student Details Saved Successfully!");
+function displayStudents() {
+
+    let list = document.getElementById("studentList");
+
+    list.innerHTML = "";
+
+    students.forEach((student, index) => {
+
+        let row = `
+            <tr>
+                <td>${student.name}</td>
+                <td>${student.regno}</td>
+                <td>${student.marks}</td>
+                <td>${student.percentage.toFixed(2)}%</td>
+                <td>${index + 1}</td>
+                <td>${student.attendance}%</td>
+            </tr>
+        `;
+
+        list.innerHTML += row;
+    });
 }
