@@ -53,21 +53,4 @@
                 <td><a href="profile.html">View Profile</a></td>
             </tr>
         </tbody>
-    </table>
-
-</div>
-
-<script>
-function searchStudent() {
-    let value = document.getElementById("search").value.toLowerCase();
-    let rows = document.querySelectorAll("#studentList tr");
-
-    rows.forEach(row => {
-        row.style.display =
-        row.innerText.toLowerCase().includes(value) ? "" : "none";
-    });
-}
-</script>
-
-</body>
-</html>
+    <tbody id="studentList"></tbody>
