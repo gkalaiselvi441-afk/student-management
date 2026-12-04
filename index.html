@@ -2,117 +2,54 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Smart Campus Management System</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial;
-        }
-
-        body {
-            background: #f1f5f9;
-        }
-
-        header {
-            background: #142b50;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
-
-        nav {
-            background: #203d68;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
-
-        .container {
-            padding: 30px;
-        }
-
-        h2 {
-            color: #142b50;
-            margin-bottom: 20px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 3px 10px #ccc;
-        }
-
-        .card h3 {
-            color: #203d68;
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            font-size: 25px;
-            font-weight: bold;
-        }
-    </style>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
-    <h1>SMART CAMPUS MANAGEMENT SYSTEM</h1>
-    <p>Professional College Management Dashboard</p>
+    <h1>STUDENT MANAGEMENT SYSTEM</h1>
+    <p>Student Academic Performance Dashboard</p>
 </header>
-
-<nav>
-    <a href="#">Home</a>
-    <a href="#">Students</a>
-    <a href="#">Faculty</a>
-    <a href="#">Attendance</a>
-    <a href="#">Results</a>
-</nav>
 
 <div class="container">
 
-    <h2>Dashboard</h2>
+    <h2>Student Details</h2>
 
-    <div class="cards">
+    <form id="studentForm">
 
-        <div class="card">
-            <h3>Total Students</h3>
-            <p>500</p>
-        </div>
+        <input type="text" id="name" placeholder="Student Name" required>
 
-        <div class="card">
-            <h3>Total Faculty</h3>
-            <p>40</p>
-        </div>
+        <input type="text" id="regno" placeholder="Register Number" required>
 
-        <div class="card">
-            <h3>Attendance</h3>
-            <p>95%</p>
-        </div>
+        <input type="number" id="marks" placeholder="Total Marks" min="0" max="500" required>
 
-        <div class="card">
-            <h3>Departments</h3>
-            <p>6</p>
-        </div>
+        <input type="number" id="attendance" placeholder="Attendance %" min="0" max="100" required>
 
-    </div>
+        <button type="submit">Add Student</button>
+
+    </form>
+
+    <h2>Student Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Register No</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+                <th>Rank</th>
+                <th>Attendance</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList"></tbody>
+    </table>
 
 </div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
