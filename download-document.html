@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Documents</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+}
+
+header {
+    background: #142d4e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #142d4e;
+    margin-bottom: 25px;
+}
+
+.document {
+    background: white;
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0001;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.document h3 {
+    color: #1e426d;
+    margin-bottom: 8px;
+}
+
+.document p {
+    color: #64748b;
+}
+
+button {
+    background: #1e426d;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #142d4e;
+}
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #1e426d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width:550px) {
+    .document {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">DOWNLOAD DOCUMENTS</h2>
+    <p>Student Document Portal</p>
+</header>
+
+<div class="container">
+
+<h2>Available Documents</h2>
+
+<div class="document">
+    <div>
+        <h3>Bonafide Certificate</h3>
+        <p>Status: Verified</p>
+    </div>
+    <button onclick="downloadFile()">Download</button>
+</div>
+
+<div class="document">
+    <div>
+        <h3>Marksheet</h3>
+        <p>Status: Verified</p>
+    </div>
+    <button onclick="downloadFile()">Download</button>
+</div>
+
+<div class="document">
+    <div>
+        <h3>Transfer Certificate</h3>
+        <p>Status: Pending</p>
+    </div>
+    <button onclick="alert('Document is not verified yet!')">
+        Download
+    </button>
+</div>
+
+<a href="student-dashboard.html">← Back to Dashboard</a>
+
+</div>
+
+<script>
+function downloadFile() {
+    alert("Sample document download demo!");
+}
+</script>
+
+</body>
+</html>
