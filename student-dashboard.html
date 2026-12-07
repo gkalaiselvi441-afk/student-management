@@ -2,168 +2,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-body {
-    background: #f1f5f9;
-}
+        body {
+            background: #f1f5f9;
+        }
 
-header {
-    background: #142d4e;
-    color: white;
-    padding: 22px;
-}
+        header {
+            background: #142d4e;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
 
-header h2 {
-    margin-bottom: 5px;
-}
+        nav {
+            background: #1e426d;
+            padding: 15px;
+            text-align: center;
+        }
 
-nav {
-    background: #1e426d;
-    padding: 15px;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-right: 25px;
-}
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 50px 20px;
+        }
 
-.container {
-    padding: 30px;
-}
+        .card {
+            background: white;
+            width: 250px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
 
-.welcome {
-    margin-bottom: 25px;
-}
+        .card h3 {
+            color: #1e426d;
+            margin-bottom: 15px;
+        }
 
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    width: 220px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #0001;
-}
-
-.card h3 {
-    color: #1e426d;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #64748b;
-}
-
-button {
-    background: #1e426d;
-    color: white;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-button:hover {
-    background: #142d4e;
-}
-
-footer {
-    background: #142d4e;
-    color: white;
-    text-align: center;
-    padding: 18px;
-    margin-top: 60px;
-}
-</style>
+        button {
+            background: #1e426d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-    <h2>STUDENT DASHBOARD</h2>
-    <p>Campus Document Management System</p>
+    <h1>STUDENT DASHBOARD</h1>
+    <p>Welcome to Campus Document Portal</p>
 </header>
 
 <nav>
-    <a href="index.html">Home</a>
-    <a href="student-login.html">Logout</a>
+    <a href="student-dashboard.html">Home</a>
+    <a href="upload-document.html">Upload</a>
+    <a href="my-document.html">My Documents</a>
+    <a href="profile.html">Profile</a>
+    <a href="index.html">Logout</a>
 </nav>
 
 <div class="container">
 
-    <div class="welcome">
-        <h2>Welcome, Student!</h2>
-        <p>Manage your college documents here.</p>
+    <div class="card">
+        <h3>Upload Documents</h3>
+        <p>Upload your college documents.</p>
+        <button onclick="location.href='upload-document.html'">
+            Upload
+        </button>
     </div>
 
-    <div class="cards">
+    <div class="card">
+        <h3>My Documents</h3>
+        <p>View your uploaded documents.</p>
+        <button onclick="location.href='my-document.html'">
+            View Documents
+        </button>
+    </div>
 
-        <div class="card">
-            <h3>My Documents</h3>
-            <p>View your uploaded documents.</p>
-            <button onclick="viewDocuments()">View</button>
-        </div>
-
-        <div class="card">
-            <h3>Upload Documents</h3>
-            <p>Upload your college certificates.</p>
-            <button onclick="uploadDocuments()">Upload</button>
-        </div>
-
-        <div class="card">
-            <h3>Download Documents</h3>
-            <p>Download verified documents.</p>
-            <button onclick="downloadDocuments()">Download</button>
-        </div>
-
-        <div class="card">
-            <h3>Profile</h3>
-            <p>View your student details.</p>
-            <button onclick="viewProfile()">View Profile</button>
-        </div>
-
+    <div class="card">
+        <h3>My Profile</h3>
+        <p>View your student profile.</p>
+        <button onclick="location.href='profile.html'">
+            View Profile
+        </button>
     </div>
 
 </div>
-
-<footer>
-    <p>© 2026 Campus Document Management System</p>
-</footer>
-
-<script>
-function viewDocuments() {
-    window.location.href = "my-documents.html";
-}
-
-function uploadDocuments() {
-    window.location.href = "upload-document.html";
-}
-
-function downloadDocuments() {
-    window.location.href = "download-documents.html";
-}
-
-function viewProfile() {
-    alert("Student Profile Coming Soon!");
-}
-</script>
 
 </body>
 </html>
