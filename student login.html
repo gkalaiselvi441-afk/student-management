@@ -1,3 +1,114 @@
-function studentLogin() {
-    window.location.href = "student login.html";
-}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            width: 350px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px #00000020;
+        }
+
+        h2 {
+            color: #142d4e;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1e426d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #142d4e;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: #1e426d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>Student Login</h2>
+
+    <form onsubmit="loginStudent(event)">
+
+        <input type="text"
+               id="regno"
+               placeholder="Register Number"
+               required>
+
+        <input type="password"
+               id="password"
+               placeholder="Password"
+               required>
+
+        <button type="submit">LOGIN</button>
+
+    </form>
+
+    <a href="index.html">Back to Home</a>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+    function loginStudent(event) {
+        event.preventDefault();
+
+        let regno = document.getElementById("regno").value;
+        let password = document.getElementById("password").value;
+
+        if (regno && password) {
+            alert("Login page connected successfully!");
+            window.location.href = "student-dashboard.html";
+        }
+    }
+</script>
+
+</body>
+</html>
