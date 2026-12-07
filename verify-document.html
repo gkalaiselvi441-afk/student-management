@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Verification</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+}
+
+header {
+    background: #142d4e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #142d4e;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #1e426d;
+    color: white;
+}
+
+button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.verify {
+    background: #16834a;
+}
+
+.reject {
+    background: #dc3545;
+}
+
+a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #1e426d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width:650px) {
+    .container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">DOCUMENT VERIFICATION</h2>
+    <p>Admin Management Portal</p>
+</header>
+
+<div class="container">
+
+<h2>Student Documents</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Student Name</th>
+    <th>Register Number</th>
+    <th>Document</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <td>Kalaiselvi</td>
+    <td>101</td>
+    <td>Bonafide</td>
+    <td id="status1">Pending</td>
+    <td>
+        <button class="verify" onclick="updateStatus('status1','Verified')">Verify</button>
+        <button class="reject" onclick="updateStatus('status1','Rejected')">Reject</button>
+    </td>
+</tr>
+
+<tr>
+    <td>Karthika</td>
+    <td>102</td>
+    <td>Marksheet</td>
+    <td id="status2">Pending</td>
+    <td>
+        <button class="verify" onclick="updateStatus('status2','Verified')">Verify</button>
+        <button class="reject" onclick="updateStatus('status2','Rejected')">Reject</button>
+    </td>
+</tr>
+
+<tr>
+    <td>Kalpana</td>
+    <td>103</td>
+    <td>Transfer Certificate</td>
+    <td id="status3">Pending</td>
+    <td>
+        <button class="verify" onclick="updateStatus('status3','Verified')">Verify</button>
+        <button class="reject" onclick="updateStatus('status3','Rejected')">Reject</button>
+    </td>
+</tr>
+
+</tbody>
+</table>
+
+<a href="admin-dashboard.html">← Back to Dashboard</a>
+
+</div>
+
+<script>
+function updateStatus(id, status) {
+    document.getElementById(id).innerText = status;
+    alert("Document status updated to " + status);
+}
+</script>
+
+</body>
+</html>
