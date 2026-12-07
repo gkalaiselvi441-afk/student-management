@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Documents</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+}
+
+header {
+    background: #142d4e;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #142d4e;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 3px 12px #0001;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #1e426d;
+    color: white;
+}
+
+.status {
+    color: #d97706;
+    font-weight: bold;
+}
+
+a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #1e426d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">MY DOCUMENTS</h2>
+    <p>Campus Document Management System</p>
+</header>
+
+<div class="container">
+
+<h2>Uploaded Documents</h2>
+
+<table>
+<thead>
+<tr>
+    <th>S.No</th>
+    <th>Document Name</th>
+    <th>Document Type</th>
+    <th>Upload Date</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <td>1</td>
+    <td>Bonafide.pdf</td>
+    <td>Bonafide Certificate</td>
+    <td>07-12-2026</td>
+    <td class="status">Pending</td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>Marksheet.pdf</td>
+    <td>Marksheet</td>
+    <td>07-12-2026</td>
+    <td style="color:green;">Verified</td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>TC.pdf</td>
+    <td>Transfer Certificate</td>
+    <td>07-12-2026</td>
+    <td style="color:red;">Rejected</td>
+</tr>
+</tbody>
+</table>
+
+<a href="student-dashboard.html">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
