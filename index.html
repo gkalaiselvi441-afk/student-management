@@ -1,56 +1,160 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Management System</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Document Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #142d4e;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: #1e426d;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            color: #142d4e;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #64748b;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .card h3 {
+            color: #1e426d;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .card button {
+            background: #1e426d;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #142d4e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
-    <h1>STUDENT MANAGEMENT SYSTEM</h1>
-    <p>Academic Performance Dashboard</p>
+    <h1>CAMPUS DOCUMENT MANAGEMENT SYSTEM</h1>
+    <p>Digital Campus Document Portal</p>
 </header>
 
-<div class="container">
+<nav>
+    <a href="#">Home</a>
+    <a href="#student">Student</a>
+    <a href="#admin">Admin</a>
+    <a href="#about">About</a>
+</nav>
 
-    <h2>Student Records</h2>
+<section class="hero">
+    <h2>Welcome to Campus Portal</h2>
+    <p>Manage Your College Documents Easily and Securely</p>
+</section>
 
-    <input type="text" id="search"
-    placeholder="Search Student Name or Register Number"
-    onkeyup="searchStudent()">
+<section class="container">
 
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Register Number</th>
-                <th>Marks</th>
-                <th>Percentage</th>
-                <th>Rank</th>
-                <th>Attendance</th>
-                <th>Profile</th>
-            </tr>
-        </thead>
+    <div class="card" id="student">
+        <h3>Student Portal</h3>
+        <p>Upload and manage your college documents.</p>
+        <button onclick="studentLogin()">Student Login</button>
+    </div>
 
-        <tbody id="studentList">
-            <tr>
-                <td>Kalaiselvi</td>
-                <td>26506164</td>
-                <td>438</td>
-                <td>87.6%</td>
-                <td>1</td>
-                <td>95%</td>
-                <td><a href="profile.html">View Profile</a></td>
-            </tr>
-            <tr>
-                <td>Kalpana</td>
-                <td>26506165</td>
-                <td>410</td>
-                <td>82%</td>
-                <td>2</td>
-                <td>92%</td>
-                <td><a href="profile.html">View Profile</a></td>
-            </tr>
-        </tbody>
-    <tbody id="studentList"></tbody>
+    <div class="card" id="admin">
+        <h3>Admin Portal</h3>
+        <p>Verify and manage student documents.</p>
+        <button onclick="adminLogin()">Admin Login</button>
+    </div>
+
+</section>
+
+<footer id="about">
+    <p>© 2026 Campus Document Management System</p>
+    <p>Developed for College Management</p>
+</footer>
+
+<script>
+    function studentLogin() {
+        alert("Student Login Page Coming Soon!");
+    }
+
+    function adminLogin() {
+        alert("Admin Login Page Coming Soon!");
+    }
+</script>
+
+</body>
+</html>
